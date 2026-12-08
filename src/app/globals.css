@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  /* Barbearia do Fernandinho — preto e creme da fachada, creme da navalha, vermelho de detalhe */
+  --color-ink: #0a0a0a;
+  --color-coal: #111111;
+  --color-graphite: #191919;
+  --color-smoke: #242424;
+  --color-line: rgb(244 240 233 / 0.1);
+  --color-paper: #efeae1;
+  --color-gold: #d9ccb4;
+  --color-gold-soft: #efe7d8;
+  --color-gold-deep: #a8956f;
+  --color-bone: #f4f0e9;
+  --color-mute: #9c978e;
+  --color-ember: #c8312b;
+  --color-ok: #7fbf8e;
+  --color-warn: #e2b55b;
+  --color-bad: #e0624f;
+
+  --font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Kaushan Script", "Brush Script MT", cursive;
+  --font-logo: "Kaushan Script", cursive;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.text-gold-grad {
+  color: var(--color-gold-soft);
+}
+
+.gold-border {
+  border: 1px solid var(--color-line);
+  background: var(--color-coal);
+}
+
+.glass {
+  background: rgb(18 18 20 / 0.94);
+  border: 1px solid var(--color-line);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgb(201 163 92 / 0.6), transparent);
+  height: 1px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Títulos: Big Shoulders Display — condensada de letreiro, sempre em maiúsculas */
+.font-display {
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  font-feature-settings: "kern", "lnum";
+}
+h1.font-display,
+h2.font-display {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+/* O destaque em itálico dos títulos vira a assinatura em script — o mesmo traço do logo */
+.font-display .italic,
+.font-display.italic,
+.font-script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.font-display .italic {
+  font-size: 1.1em;
+  line-height: 0.85;
+  padding-right: 0.08em;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Texto vazado */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(238 231 218 / 0.45);
+}
+
+/* ── Fundo das páginas públicas: parede de estuque escura ──
+   O topo (foto do barbeiro) tem fundo próprio. A textura da parede começa onde a foto
+   termina de escurecer e segue por toda a página, rolando junto. Estático e leve. */
+.textured {
+  position: relative;
+  isolation: isolate;
+}
+/* Fundo FIXO na tela (não rola junto): uma camada do tamanho da janela, pintada uma vez só.
+   Textura de reboco + luzes quentes suaves. Leve para o celular. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 100%, rgb(222 140 60 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 20%, rgb(222 140 60 / 0.1), transparent 70%),
+    linear-gradient(90deg, rgb(0 0 0 / 0.4), transparent 18%, transparent 82%, rgb(0 0 0 / 0.4)),
+    linear-gradient(rgb(16 15 14 / 0.25), rgb(16 15 14 / 0.25)),
+    url("/fundo/parede-textura.jpg") 0 0 / 900px 540px repeat,
+    #100f0e;
+}
+.spotlights { display: none; }
+
+/* faixa listrada de poste de barbeiro (detalhe decorativo) */
+.pole-stripes {
+  background: repeating-linear-gradient(-45deg, var(--color-ember) 0 10px, var(--color-bone) 10px 20px, var(--color-ink) 20px 30px);
+}
+
+/* ── Menu dividido como a fachada: painel claro até o corte do logo, preto no resto ──
+   --logo-w = largura do logo; --pad = recuo do logo; o corte fica em 34,15% do logo (versão com a navalha). */
+.facade-split {
+  --logo-w: 118px;
+  --pad: 1.25rem;
+  background: rgb(10 10 10 / 0.94);
+}
+/* menu todo escuro com o logo creme, como o letreiro da fachada */
+@media (min-width: 640px) {
+  .facade-split { --logo-w: 150px; --pad: 1.5rem; }
+}
+.facade-split .facade-logo { width: var(--logo-w); margin-left: var(--pad); }
+
+/* textura de reboco claro (painel branco da fachada) */
+.paper {
+  background-color: var(--color-paper);
+  color: #0a0a0a;
+}
+
+/* ── Cores das séries dos gráficos (validadas para daltonismo) ── */
+:root {
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --heat: #d9ccb4;
+}
+
+/* ── Tema claro do painel (botão sol/lua no menu) ──
+   Troca as mesmas variáveis do tema; todas as classes do painel continuam valendo. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f3f0ea;
+  --color-coal: #ffffff;
+  --color-graphite: #f1ede6;
+  --color-smoke: #e6e1d8;
+  --color-line: rgb(40 32 22 / 0.12);
+  --color-gold: #1d1b18;
+  --color-gold-soft: #3b3731;
+  --color-gold-deep: #000000;
+  --color-bone: #161412;
+  --color-mute: #6d665b;
+  --color-ember: #b3281f;
+  --color-ok: #2e8547;
+  --color-warn: #a36f0c;
+  --color-bad: #bf452d;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --heat: #6b6255;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+[data-theme="light"] .glass {
+  background: rgb(255 255 255 / 0.96);
+  border-color: var(--color-line);
+  box-shadow: 0 10px 30px -12px rgb(40 32 22 / 0.25);
+}
+[data-theme="light"] ::selection {
+  color: #fff;
+}
+[data-theme="light"] .shadow-2xl,
+[data-theme="light"] .shadow-xl {
+  --tw-shadow-color: rgb(40 32 22 / 0.18);
+}
+
+/* faixa de serviços correndo (só transform) */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+
+
+
+/* ── Áreas seguras do celular (barra de endereço/abas do navegador, notch, barra de gestos) ──
+   Os menus fixos ficam sempre dentro da parte visível, alinhados às margens. */
+.safe-top {
+  padding-top: max(1rem, calc(env(safe-area-inset-top) + 0.5rem));
+}
+.safe-top-tight {
+  padding-top: max(0.75rem, calc(env(safe-area-inset-top) + 0.25rem));
+}
+.safe-bottom-nav {
+  bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+.safe-main-pb {
+  padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .safe-main-pb { padding-bottom: 3rem; }
+}

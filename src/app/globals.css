@@ -112,7 +112,7 @@ h1.font-display,
 h2.font-display {
   font-weight: 700;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 1.04 !important;
 }
 /* O destaque em itálico dos títulos vira a assinatura em script — o mesmo traço do logo */
 .font-display .italic,

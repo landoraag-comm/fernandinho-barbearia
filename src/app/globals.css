@@ -154,23 +154,16 @@ h2.font-display {
 }
 /* Fundo FIXO na tela (não rola junto): uma camada do tamanho da janela, pintada uma vez só.
    Textura de reboco + luzes quentes suaves. Leve para o celular. */
-.backdrop {
-  position: fixed;
-  /* altura da tela "grande" do celular: a textura continua por baixo da barra do navegador (Safari) */
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(100vh + 160px);
-  height: 100lvh;
-  z-index: -1;
-  pointer-events: none;
+/* Textura do papel creme direto no fundo da página (rola junto com o conteúdo).
+   Assim ela também aparece por baixo da barra flutuante do Safari no iPhone,
+   onde camadas "fixed" não são desenhadas. */
+body {
   background:
-    radial-gradient(ellipse 70% 55% at 0% 100%, rgb(176 132 84 / 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 15%, rgb(255 250 240 / 0.55), transparent 70%),
     linear-gradient(90deg, rgb(120 88 58 / 0.1), transparent 20%, transparent 80%, rgb(120 88 58 / 0.1)),
     url("/fundo/papel-creme.jpg") 0 0 / 720px 720px repeat,
     #efe6d6;
 }
+.backdrop { display: none; }
 .spotlights { display: none; }
 
 /* faixa listrada de poste de barbeiro (detalhe decorativo) */

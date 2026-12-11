@@ -1,21 +1,28 @@
 rules_version = '2';
 
-// Gustavo Arts — regras de segurança do Firestore
+// Barbearia do Fernandinho — regras de segurança do Firestore
 //
 // Princípio: o público só enxerga "livre/ocupado" (coleção busy, sem dados do cliente).
 // Agendamentos (nome, celular) só são lidos pelo barbeiro dono da agenda,
 // pelo administrador e pelo próprio cliente logado.
-// Loja: produtos são públicos (só o dono edita); pedidos só o dono e o próprio cliente leem.
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
-    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function isAdmin() { return signedIn() && me().role == 'admin'; }
-    function isStaff() { return signedIn() && me().role in ['barber', 'admin']; }
+    // Uma leitura do perfil por chamada, guardada em "let" (deixa as regras leves para compilar).
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
     function isBarberOf(barberId) {
-      return isStaff() && (me().barberId == barberId || me().role == 'admin');
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return request.auth != null && (u.role == 'admin' || (u.role == 'barber' && u.barberId == barberId));
+    }
+    // Bloco de ocupação criado junto com o agendamento (mesmo lote).
+    function busyMatchesAppt(d) {
+      let a = getAfter(/databases/$(database)/documents/appointments/$(d.appointmentId)).data;
+      return a.barberId == d.barberId && a.date == d.date && d.time in a.slots;
     }
 
     // ── Configuração (marca que a barbearia já tem dono) ──
@@ -81,10 +88,7 @@ service cloud.firestore {
           (request.resource.data.appointmentId == null && isBarberOf(request.resource.data.barberId))
           ||
           // bloco de um agendamento criado no MESMO lote
-          (request.resource.data.appointmentId is string
-            && getAfter(/databases/$(database)/documents/appointments/$(request.resource.data.appointmentId)).data.barberId == request.resource.data.barberId
-            && getAfter(/databases/$(database)/documents/appointments/$(request.resource.data.appointmentId)).data.date == request.resource.data.date
-            && request.resource.data.time in getAfter(/databases/$(database)/documents/appointments/$(request.resource.data.appointmentId)).data.slots)
+          (request.resource.data.appointmentId is string && busyMatchesAppt(request.resource.data))
         );
 
       allow update: if false;

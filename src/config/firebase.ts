@@ -10,10 +10,10 @@
  * Enquanto apiKey estiver vazio, o site roda em MODO DEMONSTRAÇÃO (dados só no navegador).
  */
 export const firebaseWebConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "AIzaSyB632bBdU38h4ogCtQX86pnJVeWqSf2680",
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "fernandinho-barbearia.firebaseapp.com",
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "fernandinho-barbearia",
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "fernandinho-barbearia.firebasestorage.app",
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "",
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "987780211960",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:987780211960:web:3e0624799d376077ec470d",
 };

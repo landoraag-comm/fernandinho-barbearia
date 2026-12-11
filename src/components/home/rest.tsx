@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { ArrowUpRight, Clock3, MapPin, Phone } from "lucide-react";
 import { addressLine, site, whatsappLink } from "@/config/site";
 import { gallery } from "@/config/gallery";
-import { InstagramIcon, Logo, Monogram, WhatsAppIcon } from "../brand";
+import { InstagramIcon, Logo, Monogram, Mustache, WhatsAppIcon } from "../brand";
 import { CharReveal, Diamond, MaskReveal, ParallaxImage } from "../fx";
 import { LuxLink } from "../lux-link";
 import { Eyebrow, Reveal } from "../ui";
@@ -181,13 +181,17 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.15} className="relative min-h-[24rem] overflow-hidden rounded-3xl border border-line">
-            <iframe
-              title="Mapa da Barbearia do Fernandinho"
-              src={site.address.mapsEmbed}
-              className="absolute inset-0 h-full w-full grayscale invert-[0.92] hue-rotate-180 contrast-[0.9]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            {process.env.NEXT_PUBLIC_STATIC_MAP === "1" ? (
+              <MapCard />
+            ) : (
+              <iframe
+                title="Mapa da Barbearia do Fernandinho"
+                src={site.address.mapsEmbed}
+                className="absolute inset-0 h-full w-full grayscale-[0.6] sepia-[0.35] contrast-[0.95]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            )}
             <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_rgba(43,30,21,0.35)]" />
           </Reveal>
         </div>
@@ -278,5 +282,58 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Mapa ilustrado (usado onde o mapa do Google não pode ser embutido): ruas, o ponto da barbearia e o link para o Maps. */
+function MapCard() {
+  return (
+    <a
+      href={site.address.mapsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group absolute inset-0 block bg-[#e9dcc6]"
+      aria-label="Abrir a localização da barbearia no Google Maps"
+    >
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden>
+        <rect width="600" height="400" fill="#e9dcc6" />
+        <g fill="#dfcfb3">
+          <rect x="30" y="30" width="150" height="110" rx="6" />
+          <rect x="220" y="30" width="170" height="110" rx="6" />
+          <rect x="430" y="30" width="150" height="110" rx="6" />
+          <rect x="30" y="180" width="150" height="190" rx="6" />
+          <rect x="430" y="180" width="150" height="90" rx="6" />
+          <rect x="430" y="300" width="150" height="80" rx="6" />
+        </g>
+        <rect x="220" y="180" width="170" height="190" rx="6" fill="#d7c4a3" />
+        <g stroke="#f7f1e6" strokeWidth="22" strokeLinecap="round">
+          <path d="M0 160 H600" />
+          <path d="M200 0 V400" />
+          <path d="M410 0 V400" />
+          <path d="M410 285 H600" strokeWidth="12" />
+        </g>
+        <path d="M-20 390 C120 330 260 360 620 250" stroke="#c9d7c0" strokeWidth="26" fill="none" opacity="0.7" />
+        <g fill="#8a6a45" fontFamily="DM Sans, sans-serif" fontSize="11" letterSpacing="2">
+          <text x="236" y="154">RUA</text>
+          <text x="212" y="320" transform="rotate(-90 212 320)">AVENIDA</text>
+        </g>
+      </svg>
+      <div className="absolute left-1/2 top-[58%] flex -translate-x-1/2 -translate-y-full flex-col items-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1c140f] shadow-[0_12px_28px_-10px_rgba(43,30,21,0.7)] ring-4 ring-[#f7f1e6]">
+          <Mustache className="h-9 w-auto" color="#f4ecdd" />
+        </span>
+        <span className="-mt-1 h-4 w-0.5 bg-[#1c140f]" />
+        <span className="h-2 w-5 rounded-full bg-[#1c140f]/30" />
+      </div>
+      <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl bg-[#f7f1e6]/95 p-4 text-[#2b1e15] shadow-[0_10px_30px_-14px_rgba(43,30,21,0.5)]">
+        <div className="min-w-0">
+          <p className="font-display text-xl uppercase leading-none">Barbearia do Fernandinho</p>
+          <p className="mt-1 truncate text-sm text-[#7d6c59]">{addressLine(true)}</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-[#2b1e15] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#f4ecdd] transition group-hover:bg-[#5a4230]">
+          Abrir no Maps
+        </span>
+      </div>
+    </a>
   );
 }

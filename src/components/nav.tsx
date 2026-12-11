@@ -42,7 +42,7 @@ export function Nav() {
       >
         <nav
           className={clsx(
-            "facade-split relative flex w-full max-w-6xl items-center justify-between overflow-hidden rounded-full border border-white/10 pr-2 transition-[padding,box-shadow] duration-300",
+            "on-dark facade-split relative flex w-full max-w-6xl items-center justify-between overflow-hidden rounded-full border border-bone/10 pr-2 transition-[padding,box-shadow] duration-300",
             compact ? "py-1 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.95)]" : "py-1.5",
           )}
         >
@@ -56,7 +56,7 @@ export function Nav() {
                 <Link
                   href={l.href}
                   className={clsx(
-                    "rounded-full px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition hover:bg-white/5 hover:text-bone",
+                    "rounded-full px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition hover:bg-bone/5 hover:text-bone",
                     active(l.href) ? "text-bone" : "text-bone/65",
                   )}
                 >
@@ -70,7 +70,7 @@ export function Nav() {
             <Link
               href={accountHref}
               aria-label={profile ? "Minha conta" : "Entrar"}
-              className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm text-bone/70 transition hover:bg-white/5 hover:text-bone sm:flex"
+              className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm text-bone/70 transition hover:bg-bone/5 hover:text-bone sm:flex"
             >
               <UserRound className="h-4 w-4" />
               <span className="max-w-24 truncate">{profile ? profile.name.split(" ")[0] : "Entrar"}</span>
@@ -87,7 +87,7 @@ export function Nav() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Abrir menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-bone hover:bg-white/5 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-bone hover:bg-bone/5 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -98,14 +98,14 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[70] bg-ink lg:hidden"
+            className="on-dark fixed inset-0 z-[70] bg-ink lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
             <div className="safe-top flex items-center justify-between px-4">
-              <div className="facade-split flex w-full items-center justify-between rounded-full border border-white/10 py-2.5 pr-2">
+              <div className="facade-split flex w-full items-center justify-between rounded-full border border-bone/10 py-2.5 pr-2">
                 <span className="facade-logo py-1">
                   <Logo variant="light" className="block h-auto w-full" />
                 </span>

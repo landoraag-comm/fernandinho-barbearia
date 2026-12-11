@@ -52,7 +52,7 @@ export function Modal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#1c140f]/70 sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -180,7 +180,7 @@ export function PhotoPicker({ name, value, onChange }: { name: string; value: st
         aria-label="Escolher foto"
       >
         <Avatar name={name || "?"} photo={value} className="h-full w-full text-3xl" />
-        <span className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition group-hover:opacity-100">
+        <span className="absolute inset-0 flex items-center justify-center bg-[#1c140f]/55 opacity-0 transition group-hover:opacity-100">
           <Camera className="h-6 w-6" />
         </span>
       </button>

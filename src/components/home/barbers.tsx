@@ -10,7 +10,7 @@ import { Avatar, Eyebrow, Reveal, ease } from "../ui";
 
 function NextFree({ barber }: { barber: Barber }) {
   const next = useNextFree(barber);
-  if (next === undefined) return <span className="inline-block h-3 w-28 animate-pulse bg-white/5" />;
+  if (next === undefined) return <span className="inline-block h-3 w-28 animate-pulse bg-bone/5" />;
   if (next === null) return <span className="text-mute">Agenda cheia nos próximos dias</span>;
   const when = next.dayIndex === 0 ? "Hoje" : next.dayIndex === 1 ? "Amanhã" : "Em breve";
   return (
@@ -73,7 +73,7 @@ function BarberCard({ barber, index }: { barber: Barber; index: number }) {
 export function Barbers() {
   const { barbers, catalogReady } = useApp();
   return (
-    <section id="barbeiros" className="relative border-y border-line bg-black/25 py-16 sm:py-28 lg:py-36">
+    <section id="barbeiros" className="relative border-y border-line bg-smoke/25 py-16 sm:py-28 lg:py-36">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -97,7 +97,7 @@ export function Barbers() {
 
         <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-16 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
           {!catalogReady &&
-            Array.from({ length: 4 }).map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-2xl bg-white/[0.03] sm:aspect-[3/4]" />)}
+            Array.from({ length: 4 }).map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-2xl bg-bone/[0.03] sm:aspect-[3/4]" />)}
           {barbers.map((b, i) => (
             <BarberCard key={b.id} barber={b} index={i} />
           ))}

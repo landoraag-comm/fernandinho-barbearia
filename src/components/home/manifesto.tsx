@@ -35,7 +35,7 @@ export function Manifesto() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06, duration: 0.6 }}
-              className="rounded-2xl border border-line bg-black/30 px-3 py-5 sm:rounded-3xl sm:px-4 sm:py-7"
+              className="rounded-2xl border border-line bg-smoke/30 px-3 py-5 sm:rounded-3xl sm:px-4 sm:py-7"
             >
               <Counter to={s.n} className="block font-display text-4xl font-light text-bone sm:text-5xl" />
               <span className="label mt-3 block !text-[0.58rem] text-mute">{s.label}</span>

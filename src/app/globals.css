@@ -1,34 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  /* Barbearia do Fernandinho — preto e creme da fachada, creme da navalha, vermelho de detalhe */
-  --color-ink: #0a0a0a;
-  --color-coal: #111111;
-  --color-graphite: #191919;
-  --color-smoke: #242424;
-  --color-line: rgb(244 240 233 / 0.1);
-  --color-paper: #efeae1;
-  --color-gold: #d9ccb4;
-  --color-gold-soft: #efe7d8;
-  --color-gold-deep: #a8956f;
-  --color-bone: #f4f0e9;
-  --color-mute: #9c978e;
-  --color-ember: #c8312b;
-  --color-ok: #7fbf8e;
-  --color-warn: #e2b55b;
-  --color-bad: #e0624f;
+  /* Barbearia do Fernandinho — creme e bege de papel, texto café, bronze de detalhe.
+     As ilhas escuras (topo com a foto, menu e painel no modo escuro) usam .on-dark / [data-theme="dark"]. */
+  --color-ink: #efe6d6;
+  --color-coal: #f7f1e6;
+  --color-graphite: #e8dcc8;
+  --color-smoke: #ddcdb3;
+  --color-line: rgb(58 40 26 / 0.14);
+  --color-paper: #f7f1e6;
+  --color-gold: #8a6a45;
+  --color-gold-soft: #74563a;
+  --color-gold-deep: #5a4230;
+  --color-bone: #2b1e15;
+  --color-mute: #7d6c59;
+  --color-ember: #a3412c;
+  --color-ok: #3f7d4f;
+  --color-warn: #9a6a12;
+  --color-bad: #b0412b;
 
-  --font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-script: "Kaushan Script", "Brush Script MT", cursive;
-  --font-logo: "Kaushan Script", cursive;
+  --font-display: "Antonio", "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Playfair Display", Georgia, serif;
+  --font-logo: "Playfair Display", serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Ilha escura: café quase preto com creme (topo, menu, painel escuro) */
+.on-dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #1c140f;
+  --color-coal: #241a13;
+  --color-graphite: #2e2219;
+  --color-smoke: #3b2c21;
+  --color-line: rgb(243 234 216 / 0.12);
+  --color-paper: #efe6d6;
+  --color-gold: #d8c09a;
+  --color-gold-soft: #efe2c8;
+  --color-gold-deep: #b4956c;
+  --color-bone: #f4ecdd;
+  --color-mute: #b4a48e;
+  --color-ember: #c8553c;
+  --color-ok: #7fbf8e;
+  --color-warn: #e2b55b;
+  --color-bad: #e0624f;
+  color: var(--color-bone);
+}
+[data-theme="dark"] {
+  background: var(--color-ink);
+}
+
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -54,12 +80,12 @@ body {
 }
 
 .glass {
-  background: rgb(18 18 20 / 0.94);
+  background: color-mix(in srgb, var(--color-coal) 95%, transparent);
   border: 1px solid var(--color-line);
 }
 
 .hairline {
-  background: linear-gradient(90deg, transparent, rgb(201 163 92 / 0.6), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-gold) 60%, transparent), transparent);
   height: 1px;
 }
 
@@ -93,16 +119,16 @@ h2.font-display {
 .font-display.italic,
 .font-script {
   font-family: var(--font-script);
-  font-style: normal;
-  font-weight: 400;
+  font-style: italic;
+  font-weight: 500;
   font-stretch: 100%;
   letter-spacing: 0;
   text-transform: none;
 }
 .font-display .italic {
-  font-size: 1.1em;
-  line-height: 0.85;
-  padding-right: 0.08em;
+  font-size: 0.92em;
+  line-height: 0.9;
+  padding-right: 0.06em;
 }
 .label {
   font-family: var(--font-sans);
@@ -115,10 +141,10 @@ h2.font-display {
 /* Texto vazado */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(238 231 218 / 0.45);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-bone) 40%, transparent);
 }
 
-/* ── Fundo das páginas públicas: parede de estuque escura ──
+/* ── Fundo das páginas públicas: papel creme ──
    O topo (foto do barbeiro) tem fundo próprio. A textura da parede começa onde a foto
    termina de escurecer e segue por toda a página, rolando junto. Estático e leve. */
 .textured {
@@ -133,12 +159,11 @@ h2.font-display {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 0% 100%, rgb(222 140 60 / 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 20%, rgb(222 140 60 / 0.1), transparent 70%),
-    linear-gradient(90deg, rgb(0 0 0 / 0.4), transparent 18%, transparent 82%, rgb(0 0 0 / 0.4)),
-    linear-gradient(rgb(16 15 14 / 0.25), rgb(16 15 14 / 0.25)),
-    url("/fundo/parede-textura.jpg") 0 0 / 900px 540px repeat,
-    #100f0e;
+    radial-gradient(ellipse 70% 55% at 0% 100%, rgb(176 132 84 / 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 15%, rgb(255 250 240 / 0.55), transparent 70%),
+    linear-gradient(90deg, rgb(120 88 58 / 0.1), transparent 20%, transparent 80%, rgb(120 88 58 / 0.1)),
+    url("/fundo/papel-creme.jpg") 0 0 / 720px 720px repeat,
+    #efe6d6;
 }
 .spotlights { display: none; }
 
@@ -152,7 +177,7 @@ h2.font-display {
 .facade-split {
   --logo-w: 118px;
   --pad: 1.25rem;
-  background: rgb(10 10 10 / 0.94);
+  background: rgb(28 20 15 / 0.94);
 }
 /* menu todo escuro com o logo creme, como o letreiro da fachada */
 @media (min-width: 640px) {
@@ -163,7 +188,7 @@ h2.font-display {
 /* textura de reboco claro (painel branco da fachada) */
 .paper {
   background-color: var(--color-paper);
-  color: #0a0a0a;
+  color: #2b1e15;
 }
 
 /* ── Cores das séries dos gráficos (validadas para daltonismo) ── */
@@ -183,16 +208,16 @@ h2.font-display {
    Troca as mesmas variáveis do tema; todas as classes do painel continuam valendo. */
 [data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f3f0ea;
-  --color-coal: #ffffff;
-  --color-graphite: #f1ede6;
-  --color-smoke: #e6e1d8;
-  --color-line: rgb(40 32 22 / 0.12);
-  --color-gold: #1d1b18;
-  --color-gold-soft: #3b3731;
-  --color-gold-deep: #000000;
-  --color-bone: #161412;
-  --color-mute: #6d665b;
+  --color-ink: #efe6d6;
+  --color-coal: #faf5ec;
+  --color-graphite: #f1e8d9;
+  --color-smoke: #e3d6c1;
+  --color-line: rgb(58 40 26 / 0.13);
+  --color-gold: #5a4230;
+  --color-gold-soft: #74563a;
+  --color-gold-deep: #2b1e15;
+  --color-bone: #2b1e15;
+  --color-mute: #7d6c59;
   --color-ember: #b3281f;
   --color-ok: #2e8547;
   --color-warn: #a36f0c;
@@ -210,7 +235,7 @@ h2.font-display {
   color: var(--color-bone);
 }
 [data-theme="light"] .glass {
-  background: rgb(255 255 255 / 0.96);
+  background: rgb(250 245 236 / 0.96);
   border-color: var(--color-line);
   box-shadow: 0 10px 30px -12px rgb(40 32 22 / 0.25);
 }

@@ -158,7 +158,7 @@ export function BookingFlow() {
                 onClick={() => go(i)}
                 className="group w-full text-left disabled:cursor-default"
               >
-                <span className="relative block h-1 overflow-hidden rounded-full bg-white/[0.06]">
+                <span className="relative block h-1 overflow-hidden rounded-full bg-bone/[0.06]">
                   <motion.span
                     className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gold-deep to-gold-soft"
                     initial={false}
@@ -211,7 +211,7 @@ export function BookingFlow() {
                         }}
                         className={clsx(
                           "group flex items-center gap-4 rounded-2xl border p-3 pr-5 text-left transition",
-                          barberId === b.id ? "border-gold bg-gold/[0.07]" : "border-line hover:border-gold/50 hover:bg-white/[0.02]",
+                          barberId === b.id ? "border-gold bg-gold/[0.07]" : "border-line hover:border-gold/50 hover:bg-bone/[0.02]",
                         )}
                       >
                         <Avatar name={b.name} photo={b.photoURL} className="h-20 w-20 shrink-0 rounded-2xl text-2xl" />
@@ -225,7 +225,7 @@ export function BookingFlow() {
                         <ArrowRight className="h-4 w-4 text-gold opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
                       </motion.button>
                     ))}
-                    {!catalogReady && [0, 1, 2, 3].map((i) => <div key={i} className="h-26 animate-pulse rounded-2xl bg-white/[0.03]" />)}
+                    {!catalogReady && [0, 1, 2, 3].map((i) => <div key={i} className="h-26 animate-pulse rounded-2xl bg-bone/[0.03]" />)}
                     {catalogReady && barbers.length === 0 && (
                       <div className="rounded-2xl border border-dashed border-line p-8 text-sm text-mute sm:col-span-2">
                         O agendamento online está sendo configurado. Enquanto isso,{" "}
@@ -312,7 +312,7 @@ export function BookingFlow() {
                                 on ? "border-gold bg-gold/[0.1] text-bone" : "border-line text-bone/70 hover:border-gold/50",
                               )}
                             >
-                              <span className={clsx("flex h-5 w-5 items-center justify-center rounded-full", on ? "bg-gold text-ink" : "bg-white/5")}>
+                              <span className={clsx("flex h-5 w-5 items-center justify-center rounded-full", on ? "bg-gold text-ink" : "bg-bone/5")}>
                                 {on ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
                               </span>
                               {a.name}
@@ -557,7 +557,7 @@ function Summary({
           whileTap={{ scale: 0.98 }}
           disabled={!canNext || submitting}
           onClick={onNext}
-          className="group relative flex h-14 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-gold font-semibold text-ink transition enabled:hover:bg-gold-soft disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-bone/30"
+          className="group relative flex h-14 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-gold font-semibold text-ink transition enabled:hover:bg-gold-soft disabled:cursor-not-allowed disabled:bg-bone/[0.06] disabled:text-bone/30"
         >
           {submitting ? (
             <>

@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500..800&family=Manrope:wght@300..800&family=Kaushan+Script&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Antonio:wght@400..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Playfair+Display:ital,wght@1,400..700&display=swap"
           rel="stylesheet"
         />
       </head>

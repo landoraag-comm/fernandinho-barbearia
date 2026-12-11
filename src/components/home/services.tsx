@@ -37,7 +37,7 @@ export function ServicePhoto({ service, className }: { service: Service; classNa
   if (!src || broken)
     return (
       <div className={clsx("relative flex items-center justify-center overflow-hidden bg-graphite", className)}>
-        <div className="absolute inset-0 bg-[url(/fundo/parede-textura.jpg)] bg-[length:500px_300px] opacity-80" />
+        <div className="absolute inset-0 bg-[url(/fundo/papel-creme.jpg)] bg-[length:720px_720px] opacity-80" />
         <Scissors className="relative h-8 w-8 text-gold/60" strokeWidth={1.3} />
       </div>
     );
@@ -116,7 +116,7 @@ export function Services() {
                 variants={{ show: { transition: { staggerChildren: 0.05 } } }}
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
               >
-                {!catalogReady && [0, 1, 2].map((i) => <li key={i} className="h-80 animate-pulse rounded-3xl bg-white/[0.03]" />)}
+                {!catalogReady && [0, 1, 2].map((i) => <li key={i} className="h-80 animate-pulse rounded-3xl bg-bone/[0.03]" />)}
                 {list.map((s) => {
                   const p = price(s);
                   return (
@@ -137,7 +137,7 @@ export function Services() {
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-5 sm:pt-3">
                           <div className="flex items-start justify-between gap-3">
-                            <h3 className="min-w-0 flex-1 font-display text-lg leading-tight sm:text-2xl transition-colors group-hover:text-gold-soft">
+                            <h3 className="min-w-0 flex-1 font-display text-lg leading-tight [overflow-wrap:anywhere] sm:text-[1.35rem] transition-colors group-hover:text-gold-soft">
                               <ServiceName name={s.name} />
                             </h3>
                             <p className="hidden shrink-0 text-right font-display text-gold sm:block sm:text-2xl">

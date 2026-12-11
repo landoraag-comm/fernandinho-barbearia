@@ -12,7 +12,7 @@ export function Hero() {
   const [D] = useState(introDelay);
 
   return (
-    <section id="inicio" className="relative flex flex-col overflow-hidden bg-ink sm:min-h-[100svh]">
+    <section id="inicio" className="on-dark relative flex flex-col overflow-hidden bg-ink sm:min-h-[100svh]">
       {/* a fachada da barbearia. No celular usa a foto quadrada inteira no topo; no computador, a larga ocupando tudo */}
       <div className="absolute inset-x-0 top-0 aspect-square sm:inset-0 sm:aspect-auto">
         <motion.picture
@@ -34,9 +34,9 @@ export function Hero() {
       </div>
       {/* véu escuro: a foto fica de fundo, sem brigar com o texto */}
       <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-ink/45 sm:inset-0 sm:aspect-auto sm:bg-ink/50" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-[linear-gradient(180deg,rgb(10_10_10/0.6)_0%,transparent_22%,transparent_50%,#0b0b0b_100%)] sm:hidden" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(180deg,rgb(10_10_10/0.6)_0%,transparent_20%,transparent_36%,rgb(10_10_10/0.8)_62%,#0b0b0b_100%)] sm:block" />
-      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(10_10_10/0.8)_0%,rgb(10_10_10/0.3)_45%,transparent_70%)] sm:block" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square bg-[linear-gradient(180deg,rgb(28_20_15/0.6)_0%,transparent_22%,transparent_50%,#1c140f_100%)] sm:hidden" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(180deg,rgb(28_20_15/0.6)_0%,transparent_20%,transparent_36%,rgb(28_20_15/0.8)_62%,#1c140f_100%)] sm:block" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(28_20_15/0.8)_0%,rgb(28_20_15/0.3)_45%,transparent_70%)] sm:block" />
       {/* poste de barbeiro na lateral */}
       <div className="pointer-events-none absolute right-6 top-1/2 hidden h-56 w-3 -translate-y-1/2 overflow-hidden rounded-full opacity-80 ring-1 ring-white/25 lg:block">
         <div className="pole-stripes h-full w-full" />
@@ -48,7 +48,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: D + 0.1, duration: 0.7, ease }}
-            className="label inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/55 px-4 py-2 text-gold-soft"
+            className="label inline-flex items-center gap-3 rounded-full border border-bone/15 bg-smoke/55 px-4 py-2 text-gold-soft"
           >
             Corte &amp; Barba <span className="h-1 w-1 rounded-full bg-ember" /> Desde {site.since}
           </motion.p>

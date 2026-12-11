@@ -121,7 +121,7 @@ export function ServiceBand() {
     </span>
   );
   return (
-    <div className="relative overflow-hidden border-y border-line bg-black/30 py-3" aria-hidden>
+    <div className="relative overflow-hidden border-y border-line bg-smoke/30 py-3" aria-hidden>
       <div className="marquee flex w-max">
         {row}
         {row}

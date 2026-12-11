@@ -16,8 +16,9 @@ import { LOGO_FULL, LOGO_NAME, LOGO_O } from "./logo-paths";
 /** Proporção largura/altura. */
 export const LOGO_RATIO = { script: 640 / 240, full: 640 / 302 };
 
-const DARK = "#0a0a0a";
-const LIGHT = "#f3ecdc";
+const DARK = "#2b1e15";
+/** Segue a cor do texto do tema: creme nas áreas escuras, café nas claras. */
+const LIGHT = "var(--color-bone)";
 
 export function Logo({
   variant = "light",
@@ -50,8 +51,8 @@ export function Mustache({ className, color = "currentColor" }: { className?: st
 /** Selo redondo: o O com o rosto, claro num círculo escuro. */
 export function Monogram({ className }: { className?: string; withRing?: boolean }) {
   return (
-    <span className={clsx("inline-flex items-center justify-center rounded-full bg-[#0a0a0a] ring-1 ring-white/15", className)} aria-label="Barbearia do Fernandinho">
-      <Mustache className="h-[62%] w-auto" color={LIGHT} />
+    <span className={clsx("inline-flex items-center justify-center rounded-full bg-[#1c140f] ring-1 ring-[#f4ecdd]/15", className)} aria-label="Barbearia do Fernandinho">
+      <Mustache className="h-[62%] w-auto" color="#f4ecdd" />
     </span>
   );
 }

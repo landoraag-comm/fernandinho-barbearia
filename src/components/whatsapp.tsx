@@ -53,7 +53,7 @@ export function WhatsAppWidget({ raised = false }: { raised?: boolean }) {
                 <p className="text-sm font-semibold">Barbearia do Fernandinho</p>
                 <p className="text-xs text-mute">Respondemos pelo WhatsApp</p>
               </div>
-              <button onClick={() => setOpen(false)} aria-label="Fechar" className="rounded-full p-1.5 hover:bg-white/5">
+              <button onClick={() => setOpen(false)} aria-label="Fechar" className="rounded-full p-1.5 hover:bg-bone/5">
                 <X className="h-4 w-4" />
               </button>
             </div>

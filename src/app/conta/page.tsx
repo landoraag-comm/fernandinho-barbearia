@@ -59,7 +59,7 @@ export default function ContaPage() {
         </div>
 
         <div className="mt-5 space-y-3">
-          {!list && [0, 1].map((i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-white/[0.03]" />)}
+          {!list && [0, 1].map((i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-bone/[0.03]" />)}
           {list && upcoming.length === 0 && (
             <div className="rounded-2xl border border-dashed border-line p-10 text-center">
               <CalendarDays className="mx-auto h-8 w-8 text-gold" />

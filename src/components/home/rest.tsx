@@ -188,7 +188,7 @@ export function Contact() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_rgba(9,9,10,0.9)]" />
+            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_rgba(43,30,21,0.35)]" />
           </Reveal>
         </div>
       </div>
@@ -230,7 +230,7 @@ export function FinalCta() {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-black/40">
+    <footer className="relative overflow-hidden border-t border-line bg-smoke/40">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 pt-20 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo variant="light" full className="h-auto w-60" />

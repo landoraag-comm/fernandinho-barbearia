@@ -110,7 +110,7 @@ export function DateStrip({
                     style={{ width: `${Math.max(15, m.ratio * 100)}%` }}
                   />
                 )}
-                {m.state === "loading" && <span className="absolute inset-0 animate-pulse bg-white/10" />}
+                {m.state === "loading" && <span className="absolute inset-0 animate-pulse bg-bone/10" />}
               </span>
               <span className={clsx("relative mt-1 text-[0.55rem]", active ? "text-ink/60" : "text-mute/70")}>
                 {m.state === "off" ? "Folga" : m.state === "full" ? "Lotado" : m.state === "open" ? `${m.free} livres` : "···"}
@@ -154,7 +154,7 @@ export function SlotGrid({
     return (
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
         {Array.from({ length: 15 }).map((_, i) => (
-          <div key={i} className="h-12 animate-pulse rounded-xl bg-white/[0.04]" />
+          <div key={i} className="h-12 animate-pulse rounded-xl bg-bone/[0.04]" />
         ))}
       </div>
     );
@@ -203,7 +203,7 @@ export function SlotGrid({
                         ? "border-gold font-semibold text-ink"
                         : free
                           ? "border-line bg-graphite/40 hover:border-gold/60 hover:bg-gold/5"
-                          : "cursor-not-allowed border-transparent bg-white/[0.02] text-bone/20",
+                          : "cursor-not-allowed border-transparent bg-bone/[0.02] text-bone/20",
                     )}
                   >
                     {active && (
@@ -223,7 +223,7 @@ export function SlotGrid({
         ))}
         <div className="flex flex-wrap gap-4 pt-1 text-[0.7rem] text-mute">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded border border-line bg-graphite" /> Livre</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-white/[0.06]" /> Ocupado</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-bone/[0.06]" /> Ocupado</span>
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded bg-gold" /> Selecionado</span>
         </div>
       </motion.div>

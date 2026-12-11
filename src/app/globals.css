@@ -53,6 +53,7 @@
 }
 
 html {
+  background: #efe6d6;
   scroll-behavior: smooth;
   color-scheme: light;
 }
@@ -155,7 +156,12 @@ h2.font-display {
    Textura de reboco + luzes quentes suaves. Leve para o celular. */
 .backdrop {
   position: fixed;
-  inset: 0;
+  /* altura da tela "grande" do celular: a textura continua por baixo da barra do navegador (Safari) */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100vh + 160px);
+  height: 100lvh;
   z-index: -1;
   pointer-events: none;
   background:

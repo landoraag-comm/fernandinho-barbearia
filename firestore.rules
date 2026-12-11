@@ -5,32 +5,24 @@ rules_version = '2';
 // Princípio: o público só enxerga "livre/ocupado" (coleção busy, sem dados do cliente).
 // Agendamentos (nome, celular) só são lidos pelo barbeiro dono da agenda,
 // pelo administrador e pelo próprio cliente logado.
+//
+// Cada bloco tem as próprias funções auxiliares (o Firebase recusa o conjunto
+// por complexidade quando elas ficam todas no nível do banco).
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function signedIn() { return request.auth != null; }
-    // Uma leitura do perfil por chamada, guardada em "let" (deixa as regras leves para compilar).
-    function isAdmin() {
-      return request.auth != null
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-    function isBarberOf(barberId) {
-      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return request.auth != null && (u.role == 'admin' || (u.role == 'barber' && u.barberId == barberId));
-    }
-    // Bloco de ocupação criado junto com o agendamento (mesmo lote).
-    function busyMatchesAppt(d) {
-      let a = getAfter(/databases/$(database)/documents/appointments/$(d.appointmentId)).data;
-      return a.barberId == d.barberId && a.date == d.date && d.time in a.slots;
-    }
-
     // ── Configuração (marca que a barbearia já tem dono) ──
     match /config/{id} {
+      function isAdmin() {
+        return request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      }
       allow read: if true;
-      // Primeiro acesso: só pode ser criado uma vez, pelo próprio dono.
-      // Precisa vir no mesmo lote que cria o perfil "admin" do dono (veja /users).
-      allow create: if id == 'main' && signedIn() && request.resource.data.ownerUid == request.auth.uid
+      // Primeiro acesso: só pode ser criado uma vez, pelo próprio dono,
+      // no mesmo lote que cria o perfil "admin" dele (veja /users).
+      allow create: if id == 'main' && request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
         && !exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
       allow update: if isAdmin() && request.resource.data.ownerUid == resource.data.ownerUid;
@@ -39,21 +31,27 @@ service cloud.firestore {
 
     // ── Perfis de usuário ──
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      function isAdmin() {
+        return request.auth != null
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      }
+      function isSelf() { return request.auth != null && request.auth.uid == uid; }
+      function firstOwner(d) {
+        return d.role == 'admin'
+          && !exists(/databases/$(database)/documents/config/main)
+          && getAfter(/databases/$(database)/documents/config/main).data.ownerUid == uid;
+      }
+
+      allow read: if isSelf() || isAdmin();
       allow create: if
         // cliente cria o próprio perfil, sempre como "client"
-        (signedIn() && request.auth.uid == uid
-          && request.resource.data.role == 'client'
-          && request.resource.data.barberId == null)
+        (isSelf() && request.resource.data.role == 'client' && request.resource.data.barberId == null)
         // primeiro acesso: o dono vira admin no mesmo lote em que cria config/main
-        || (signedIn() && request.auth.uid == uid
-          && request.resource.data.role == 'admin'
-          && !exists(/databases/$(database)/documents/config/main)
-          && getAfter(/databases/$(database)/documents/config/main).data.ownerUid == uid)
+        || (isSelf() && firstOwner(request.resource.data))
         // o dono cadastra barbeiros
         || isAdmin();
       allow update: if isAdmin()
-        || (signedIn() && request.auth.uid == uid
+        || (isSelf()
             && request.resource.data.role == resource.data.role
             && request.resource.data.barberId == resource.data.barberId);
     }
@@ -61,75 +59,88 @@ service cloud.firestore {
     // ── Catálogo público ──
     match /services/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
     match /barbers/{barberId} {
+      function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+      function isAdmin() { return request.auth != null && me().role == 'admin'; }
+      function isThisBarber() {
+        return request.auth != null && me().role == 'barber' && me().barberId == barberId;
+      }
+      function keepsLocks(n, o) {
+        return n.uid == o.uid
+          && n.get('access', 'barber') == o.get('access', 'barber')
+          && n.active == o.active;
+      }
+
       allow read: if true;
       allow create, delete: if isAdmin();
       // o barbeiro edita o próprio perfil, preços e horários
       // (sem trocar o vínculo de login nem a própria permissão); o dono edita tudo.
-      allow update: if isAdmin()
-        || (isBarberOf(barberId)
-            && request.resource.data.uid == resource.data.uid
-            && request.resource.data.get('access', 'barber') == resource.data.get('access', 'barber')
-            && request.resource.data.active == resource.data.active);
+      allow update: if isAdmin() || (isThisBarber() && keepsLocks(request.resource.data, resource.data));
     }
 
     // ── Ocupação pública (sem dados de cliente) ──
     match /busy/{slotId} {
+      function canManage(barberId) {
+        let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+        return request.auth != null && (u.role == 'admin' || (u.role == 'barber' && u.barberId == barberId));
+      }
+      function idOk(d) { return slotId == d.barberId + '_' + d.date + '_' + d.time.replace(':', ''); }
+      // Bloco de um agendamento criado no MESMO lote.
+      function matchesAppt(d) {
+        let a = getAfter(/databases/$(database)/documents/appointments/$(d.appointmentId)).data;
+        return a.barberId == d.barberId && a.date == d.date && d.time in a.slots;
+      }
+      function ownsAppt(appointmentId) {
+        return request.auth != null
+          && get(/databases/$(database)/documents/appointments/$(appointmentId)).data.clientUid == request.auth.uid;
+      }
+
       allow read: if true;
-
-      // Criar: id determinístico barberId_data_HHmm → se já existir vira "update" e é recusado.
-      allow create: if slotId == request.resource.data.barberId + '_' + request.resource.data.date + '_'
-                                 + request.resource.data.time.replace(':', '')
-        && (
-          // bloqueio manual do barbeiro
-          (request.resource.data.appointmentId == null && isBarberOf(request.resource.data.barberId))
-          ||
-          // bloco de um agendamento criado no MESMO lote
-          (request.resource.data.appointmentId is string && busyMatchesAppt(request.resource.data))
-        );
-
+      // Id determinístico barberId_data_HHmm → se já existir vira "update" e é recusado.
+      allow create: if idOk(request.resource.data)
+        && ((request.resource.data.appointmentId == null && canManage(request.resource.data.barberId))
+            || (request.resource.data.appointmentId is string && matchesAppt(request.resource.data)));
       allow update: if false;
-
-      allow delete: if isBarberOf(resource.data.barberId)
-        || (signedIn() && resource.data.appointmentId != null
-            && get(/databases/$(database)/documents/appointments/$(resource.data.appointmentId)).data.clientUid == request.auth.uid);
+      allow delete: if canManage(resource.data.barberId)
+        || (resource.data.appointmentId != null && ownsAppt(resource.data.appointmentId));
     }
 
     // ── Agendamentos (privados) ──
     match /appointments/{id} {
-      allow read: if isBarberOf(resource.data.barberId)
-        || (signedIn() && resource.data.clientUid == request.auth.uid);
-
+      function canManage(barberId) {
+        let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+        return request.auth != null && (u.role == 'admin' || (u.role == 'barber' && u.barberId == barberId));
+      }
+      function isClient(clientUid) { return request.auth != null && clientUid == request.auth.uid; }
+      function wellFormed(d) {
+        return d.keys().hasAll(['barberId', 'serviceId', 'date', 'time', 'slots', 'clientName', 'clientPhone', 'status'])
+          && d.clientName is string && d.clientName.size() >= 2 && d.clientName.size() <= 80
+          && d.clientPhone is string && d.clientPhone.size() <= 20
+          && d.price is number && d.price >= 0
+          && d.slots is list && d.slots.size() >= 1 && d.slots.size() <= 12
+          && d.time == d.slots[0]
+          && exists(/databases/$(database)/documents/barbers/$(d.barberId));
+      }
       // Visitante: sempre "pending". Cliente logado: pode já nascer "confirmed".
-      // Barbeiro (ou dono) lançando pelo painel: "confirmed", sem cliente vinculado.
-      allow create: if request.resource.data.keys().hasAll(['barberId', 'serviceId', 'date', 'time', 'slots', 'clientName', 'clientPhone', 'status'])
-        && request.resource.data.clientName is string && request.resource.data.clientName.size() >= 2 && request.resource.data.clientName.size() <= 80
-        && request.resource.data.clientPhone is string && request.resource.data.clientPhone.size() <= 20
-        && request.resource.data.price is number && request.resource.data.price >= 0
-        && request.resource.data.slots is list && request.resource.data.slots.size() >= 1 && request.resource.data.slots.size() <= 12
-        && request.resource.data.time == request.resource.data.slots[0]
-        && exists(/databases/$(database)/documents/barbers/$(request.resource.data.barberId))
-        && (
-          (request.resource.data.status == 'pending' && request.resource.data.clientUid == null)
-          ||
-          (signedIn() && request.resource.data.clientUid == request.auth.uid
-            && request.resource.data.status in ['pending', 'confirmed'])
-          ||
-          (isBarberOf(request.resource.data.barberId) && request.resource.data.clientUid == null
-            && request.resource.data.status in ['pending', 'confirmed'])
-        );
+      // Barbeiro (ou dono) lançando pelo painel: sem cliente vinculado.
+      function allowedOrigin(d) {
+        return (d.status == 'pending' && d.clientUid == null)
+          || (isClient(d.clientUid) && d.status in ['pending', 'confirmed'])
+          || (d.clientUid == null && d.status in ['pending', 'confirmed'] && canManage(d.barberId));
+      }
 
+      allow read: if canManage(resource.data.barberId) || isClient(resource.data.clientUid);
+      allow create: if wellFormed(request.resource.data) && allowedOrigin(request.resource.data);
       // Barbeiro muda o status; cliente só pode cancelar o próprio.
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && (
-          isBarberOf(resource.data.barberId)
-          || (signedIn() && resource.data.clientUid == request.auth.uid && request.resource.data.status == 'cancelled')
-        );
-
-      allow delete: if isAdmin();
+        && (canManage(resource.data.barberId)
+            || (isClient(resource.data.clientUid) && request.resource.data.status == 'cancelled'));
+      allow delete: if request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
   }
 }

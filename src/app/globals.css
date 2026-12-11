@@ -2,7 +2,7 @@
 
 @theme {
   /* Barbearia do Fernandinho — creme e bege de papel, texto café, bronze de detalhe.
-     As ilhas escuras (topo com a foto, menu e painel no modo escuro) usam .on-dark / [data-theme="dark"]. */
+     As ilhas escuras (topo com a foto, menu e painel no modo escuro) usam .on-dark / [data-painel="dark"]. */
   --color-ink: #efe6d6;
   --color-coal: #f7f1e6;
   --color-graphite: #e8dcc8;
@@ -29,7 +29,7 @@
 
 /* Ilha escura: café quase preto com creme (topo, menu, painel escuro) */
 .on-dark,
-[data-theme="dark"] {
+[data-painel="dark"] {
   color-scheme: dark;
   --color-ink: #1c140f;
   --color-coal: #241a13;
@@ -48,7 +48,7 @@
   --color-bad: #e0624f;
   color: var(--color-bone);
 }
-[data-theme="dark"] {
+[data-painel="dark"] {
   background: var(--color-ink);
 }
 
@@ -206,7 +206,7 @@ h2.font-display {
 
 /* ── Tema claro do painel (botão sol/lua no menu) ──
    Troca as mesmas variáveis do tema; todas as classes do painel continuam valendo. */
-[data-theme="light"] {
+[data-painel="light"] {
   color-scheme: light;
   --color-ink: #efe6d6;
   --color-coal: #faf5ec;
@@ -234,16 +234,16 @@ h2.font-display {
   background: var(--color-ink);
   color: var(--color-bone);
 }
-[data-theme="light"] .glass {
+[data-painel="light"] .glass {
   background: rgb(250 245 236 / 0.96);
   border-color: var(--color-line);
   box-shadow: 0 10px 30px -12px rgb(40 32 22 / 0.25);
 }
-[data-theme="light"] ::selection {
+[data-painel="light"] ::selection {
   color: #fff;
 }
-[data-theme="light"] .shadow-2xl,
-[data-theme="light"] .shadow-xl {
+[data-painel="light"] .shadow-2xl,
+[data-painel="light"] .shadow-xl {
   --tw-shadow-color: rgb(40 32 22 / 0.18);
 }
 

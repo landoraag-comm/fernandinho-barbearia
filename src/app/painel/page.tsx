@@ -175,7 +175,7 @@ export default function PainelPage() {
 
   if (!barber || !tab)
     return (
-      <main data-theme={theme} className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-ink px-6 text-center text-bone">
+      <main data-painel={theme} className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-ink px-6 text-center text-bone">
         <span className="h-8 w-8 animate-spin rounded-full border-2 border-gold border-t-transparent" />
         {authReady && profile && profile.role !== "client" && barbers.length > 0 && !barber && !isAdmin && (
           <p className="max-w-sm text-sm text-mute">Seu cadastro de barbeiro não está ativo. Fale com o dono da barbearia.</p>
@@ -193,7 +193,7 @@ export default function PainelPage() {
   const badge = (t: Tab) => badgeCount(t) > 0;
 
   return (
-    <div data-theme={theme} className="min-h-dvh bg-ink text-bone lg:pl-64">
+    <div data-painel={theme} className="min-h-dvh bg-ink text-bone lg:pl-64">
       {/* barra lateral (desktop) */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-line bg-coal p-6 lg:flex">
         <Link href="/">

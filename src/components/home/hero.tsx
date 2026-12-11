@@ -53,11 +53,11 @@ export function Hero() {
             Corte &amp; Barba <span className="h-1 w-1 rounded-full bg-ember" /> Desde {site.since}
           </motion.p>
 
-          <h1 className="mt-6 font-display text-[clamp(3.1rem,7vw,6.4rem)] leading-[0.9] uppercase">
-            <span className="block sm:whitespace-nowrap">
+          <h1 className="mt-6 font-display text-[clamp(2rem,calc((100vw_-_3rem)/7.3),3.1rem)] leading-[0.9] sm:text-[clamp(3.1rem,7vw,6.4rem)] uppercase">
+            <span className="block whitespace-nowrap">
               <CharReveal text="Tradição na régua" delay={D + 0.15} />
             </span>
-            <span className="block sm:whitespace-nowrap">
+            <span className="block whitespace-nowrap">
               <CharReveal text="e na" delay={D + 0.3} />{" "}
               <span className="italic text-gold-soft">
                 <CharReveal text="navalha." delay={D + 0.45} />

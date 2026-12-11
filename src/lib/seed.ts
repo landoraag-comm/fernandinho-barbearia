@@ -101,12 +101,14 @@ export const seedBarbers: Barber[] = [
     bio: "Desde 2012 na cadeira. Degradê no detalhe, navalha firme e atendimento com hora marcada.",
     specialties: ["Degradê", "Navalhado", "Visagismo"],
     prices: { degrade: 45, navalhado: 50 },
+    photoURL: "/fotos/barbeiro-fernandinho.jpg", // provisória
     order: 1,
   },
   {
     ...blankBarber("ray", "Ray"),
     bio: "Atento aos detalhes e às tendências. Do social ao fade mais marcado, com acabamento limpo.",
     specialties: ["Degradê", "Corte social", "Sobrancelha"],
+    photoURL: "/fotos/barbeiro-ray.jpg", // provisória
     order: 2,
   },
 ];

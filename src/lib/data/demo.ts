@@ -12,7 +12,7 @@ import { SlotTakenError, isStaff, type DataSource, type Profile } from "./types"
  * Dono (administrador): fernandinho@fernandinho.demo · barbeiro: ray@ — senha "fernandinho".
  */
 
-const KEY = "fernandinho-demo-v1";
+const KEY = "fernandinho-demo-v2";
 const DEMO_PASSWORD = "fernandinho";
 const DEMO_DOMAIN = "fernandinho.demo";
 

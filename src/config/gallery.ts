@@ -3,7 +3,9 @@
  * Para trocar: salve em /public/fotos/ e use "/fotos/nome.jpg". Item sem src mostra o selo da marca.
  */
 export const gallery: { src?: string; alt: string }[] = [
-  { src: "/fotos/fachada.jpg", alt: "A fachada" },
-  { src: "/fotos/fachada-vertical.jpg", alt: "O letreiro" },
-  { alt: "Desde 2012" },
+  // provisória: trocar pela foto real do interior quando chegar
+  { src: "/fotos/interior.jpg", alt: "O interior" },
+  { src: "/fotos/fachada-vertical.jpg", alt: "A fachada" },
+  // provisória: trocar por uma foto antiga do Fernandinho cortando
+  { src: "/fotos/desde-2012.jpg", alt: "Desde 2012" },
 ];

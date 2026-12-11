@@ -206,9 +206,9 @@ export function FinalCta() {
   return (
     <section className="relative overflow-hidden py-24 sm:py-48">
       {gallery[0]?.src && (
-        <ParallaxImage src={gallery[0].src} alt="" amount={20} className="absolute inset-0 opacity-[0.16] grayscale" />
+        <ParallaxImage src={gallery[0].src} alt="" amount={20} className="absolute inset-0 opacity-[0.14] grayscale sepia-[0.7]" />
       )}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgb(0_0_0/0.35)_90%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgb(122_92_60/0.30)_90%)]" />
       <div className="relative mx-auto max-w-5xl px-6 text-center">
         <Reveal>
           <p className="label flex items-center justify-center gap-4 text-gold">
